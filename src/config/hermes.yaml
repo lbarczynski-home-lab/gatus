@@ -1,0 +1,22 @@
+alerts: &alerts
+  - type: discord
+  - type: email
+
+endpoints:
+  - name: hermes-health-status
+    group: hermes
+    url: "https://agent.ai.intranet.xbhl.online/health"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 48h"
+    alerts: *alerts
+
+  - name: hermes-container-status
+    group: hermes
+    url: "http://infrastructure.vm.xbhl.intranet:2375/containers/hermes-webui/json"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].State.Running == true"
+      - "[BODY].State.Health.Status == healthy"
