@@ -7,8 +7,12 @@ endpoints:
     group: hermes
     url: "https://agent.ai.intranet.xbhl.online/health"
     interval: 30s
+    client:
+      ignore-redirect: true
+    headers:
+      Accept: "text/html"
     conditions:
-      - "[STATUS] == 200"
+      - "[STATUS] == 302"
       - "[CERTIFICATE_EXPIRATION] > 48h"
     alerts: *alerts
 
@@ -20,3 +24,14 @@ endpoints:
       - "[STATUS] == 200"
       - "[BODY].State.Running == true"
       - "[BODY].State.Health.Status == healthy"
+    alerts: *alerts
+
+  - name: hermes-agent-container-status
+    group: hermes
+    url: "http://infrastructure.vm.xbhl.intranet:2375/containers/hermes-agent/json"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].State.Running == true"
+      - "[BODY].State.Health.Status == healthy"
+    alerts: *alerts
