@@ -5,7 +5,7 @@ alerts: &alerts
 endpoints:
   - name: romm-health-status
     group: romm
-    url: "https://romm.intranet.xbhl.online/api/heartbeat"
+    url: "https://roms.intranet.xbhl.online/api/heartbeat"
     interval: 30s
     conditions:
       - "[STATUS] == 200"
