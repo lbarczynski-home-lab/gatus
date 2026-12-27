@@ -24,7 +24,7 @@ endpoints:
 
   - name: librespeed-agent-network-health-status
     group: librespeed
-    url: "https://librespeed.net.intranet.xbhl.online/empty.php"
+    url: "https://librespeed-net.intranet.xbhl.online/empty.php"
     interval: 30s
     conditions:
       - "[STATUS] == 200"
@@ -42,7 +42,7 @@ endpoints:
 
   - name: librespeed-agent-infra-health-status
     group: librespeed
-    url: "https://librespeed.infra.intranet.xbhl.online/empty.php"
+    url: "https://librespeed-infra.intranet.xbhl.online/empty.php"
     interval: 30s
     conditions:
       - "[STATUS] == 200"
@@ -60,7 +60,7 @@ endpoints:
 
   - name: librespeed-agent-nas-health-status
     group: librespeed
-    url: "https://librespeed.nas.intranet.xbhl.online/empty.php"
+    url: "https://librespeed-nas.intranet.xbhl.online/empty.php"
     interval: 30s
     conditions:
       - "[STATUS] == 200"
