@@ -113,7 +113,7 @@ When a monitored endpoint requires authentication:
 
 ## 9. Validation & Branch Conventions
 
-1. Validate modified YAML via `validate-yaml.py` and `.gitlab-ci.yml` via `lint-gitlab-ci.sh` (`agents/homelab/scripts/`).
+1. Validate modified YAML via `validate-yaml.py` and `.gitlab-ci.yml` via `lint-gitlab-ci.sh` (`.agents/scripts/`).
 2. When the target service is already deployed and unauthenticated, verify external URLs via `curl -fsS "https://<public_domain>/<path>"`; record pre-deployment or token-protected endpoints under `Not verified live`.
 3. Use branch `feat/<group_name>-monitoring` (new) or `chore/<group_name>-monitoring` (update/remove) with one commit per group file (`feat(monitoring): add <group_name> monitoring` / `chore(monitoring): update|remove <group_name> monitoring`, body listing `- <add|change|remove|rename> <endpoint-name>: <what changed>`). Note merge-after-service order in the MR description for newly scaffolded services.
 
